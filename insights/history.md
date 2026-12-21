@@ -145,3 +145,4 @@ Rows before 2026-10-20 are labelled with the day the job ran, which can be the d
 | 2026-12-16 | S&P 500 ETF (SPY) | $696.15 | +1.10% | 4 | [report](./reports/2026-12-16-report.md) |
 | 2026-12-17 | S&P 500 ETF (SPY) | $719.14 | +3.30% | 4 | [report](./reports/2026-12-17-report.md) |
 | 2026-12-18 | S&P 500 ETF (SPY) | $727.39 | +1.15% | 4 | [report](./reports/2026-12-18-report.md) |
+| 2026-12-21 | S&P 500 ETF (SPY) | $731.48 | +0.56% | 4 | [report](./reports/2026-12-21-report.md) |
