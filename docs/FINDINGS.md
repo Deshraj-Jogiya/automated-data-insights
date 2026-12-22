@@ -37,3 +37,26 @@ latest trading day is itself an anomaly, the job emails an alert with the close,
 **Source.** `insights/reports/2026-06-15-report.md`, `tests/test_daily_insights.py`.
 
 **Skills shown.** pandas rolling statistics, NumPy, Matplotlib, SMTP alerting, pytest.
+
+## How often does the 2-standard-deviation rule fire over five years of real prices?
+
+**How it was tested.** `analysis/tail_check.py` fetches SPY closes from 2021-12-01 to 2026-12-01, cleans them with the pipeline's
+own `clean_prices`, and scores every trading day with the same 20-day rolling Z-score `detect_anomalies` uses. It counts the days
+beyond each threshold and compares that with a normal (bell) curve, which is what a fixed standard-deviation rule assumes.
+
+| Threshold | Days flagged | Share of days | Bell-curve share | Times the bell curve |
+|---|---|---|---|---|
+| 2.0 standard deviations | 49 | 3.97% | 4.55% | 0.87 |
+| 2.5 standard deviations | 20 | 1.62% | 1.24% | 1.31 |
+| 3.0 standard deviations | 6 | 0.49% | 0.27% | 1.80 |
+
+**What it shows.** The daily rule fired on 49 of 1,234 trading days, about 10 a year, slightly fewer than a bell curve predicts
+because the 20-day window includes the day being scored. Big moves are a different story: days beyond 3 standard deviations came
+1.80 times as often as a bell curve says they should, so real returns have fatter tails than the rule assumes.
+
+**Decision.** The report keeps the 2-standard-deviation flag, which works out to under one flag a month. A flag above 3 is treated
+as a real outlier rather than noise, since those days are rarer in the report but more common in the market than the normal curve
+suggests.
+
+**Source.** `exports/tail_check.csv` and `exports/spy_daily_zscores.csv` (written by `analysis/tail_check.py`),
+`tests/test_tail_check.py`.
